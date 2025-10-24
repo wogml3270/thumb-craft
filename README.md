@@ -1,36 +1,346 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 썸네일 생성기 프로젝트 기획서
 
-## Getting Started
+## 1. 프로젝트 개요
 
-First, run the development server:
+### 서비스명
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**ThumbCraft**
+
+### 한 줄 소개
+
+콘텐츠 크리에이터를 위한 플랫폼별 최적화 썸네일 생성 웹 서비스
+
+### 목적
+
+- 디자인 툴 없이도 전문가 수준의 썸네일 제작
+- 플랫폼별 최적 사이즈 자동 대응
+- 빠른 제작으로 크리에이터 생산성 향상
+
+---
+
+## 2. 타겟 유저
+
+### 주 타겟
+
+- 유튜버 (초급~중급)
+- 블로거
+- 인스타그램 크리에이터
+- 소규모 비즈니스 운영자
+
+### 페인 포인트
+
+- 포토샵/일러스트 같은 전문 툴 진입장벽 높음
+- 플랫폼마다 다른 이미지 사이즈 대응 번거로움
+- 매번 새로 디자인하는데 시간 소요
+- 외주 비용 부담
+
+---
+
+## 3. 핵심 기능
+
+### MVP (최소 기능 제품)
+
+#### 3.1 템플릿 선택
+
+- 카테고리별 템플릿 제공 (비즈니스, 교육, 게임, 브이로그 등)
+- 10~15개 무료 템플릿
+- 미리보기 기능
+
+#### 3.2 편집 기능
+
+- **텍스트**
+
+  - 제목/부제목 입력
+  - 폰트 선택 (한글 3종, 영문 3종)
+  - 색상 선택
+  - 크기 조절
+  - 텍스트 위치 이동 (드래그)
+
+- **이미지**
+
+  - 배경 이미지 업로드 (최대 5MB)
+  - 기본 제공 배경 색상/그라데이션
+  - 이미지 필터 (밝기, 대비)
+
+- **요소 추가**
+  - 기본 도형 (사각형, 원)
+  - 아이콘 (화살표, 별, 느낌표 등 10종)
+
+#### 3.3 플랫폼별 최적화
+
+자동 사이즈 조정 지원:
+
+- 유튜브: 1280x720px
+- 인스타그램 피드: 1080x1080px
+- 인스타그램 스토리: 1080x1920px
+- 블로그 썸네일: 800x600px
+- 커스텀 사이즈 설정
+
+#### 3.4 내보내기
+
+- PNG, JPG 형식 다운로드
+- 작업 히스토리 저장 (최근 5개)
+
+---
+
+## 4. 기술 스택
+
+### Frontend
+
+- **Framework**: Next.js 14 (App Router)
+- **Styling**: Tailwind CSS
+- **Canvas 렌더링**: html2canvas 또는 Fabric.js
+- **상태 관리**: Zustand (가볍게)
+- **이미지 처리**: Sharp (서버사이드)
+
+### 배포 및 인프라
+
+- **호스팅**: Vercel
+- **스토리지**: Vercel Blob / Cloudinary (이미지 저장)
+- **데이터베이스**: Vercel Postgres (사용자/템플릿 관리)
+
+---
+
+## 5. 화면 구성
+
+### 5.1 메인 페이지
+
+- 히어로 섹션 (서비스 소개)
+- 템플릿 미리보기 갤러리
+- CTA 버튼 (시작하기)
+
+### 5.2 템플릿 선택 페이지
+
+- 카테고리 필터
+- 그리드 레이아웃으로 템플릿 표시
+- 템플릿 클릭 시 편집기로 이동
+
+### 5.3 편집기 (핵심)
+
+**레이아웃 구조:**
+
+```
+┌─────────────────────────────────────┐
+│  헤더 (로고, 저장, 내보내기)          │
+├─────────┬───────────────────────────┤
+│         │                           │
+│  좌측   │    캔버스 영역             │
+│  패널   │    (실시간 프리뷰)          │
+│         │                           │
+│  - 템플릿│                           │
+│  - 텍스트│                           │
+│  - 이미지│                           │
+│  - 요소  │                           │
+│  - 사이즈│                           │
+│         │                           │
+└─────────┴───────────────────────────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**좌측 패널 탭:**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. 템플릿 (템플릿 변경)
+2. 텍스트 (폰트, 색상, 크기)
+3. 이미지 (업로드, 필터)
+4. 요소 (도형, 아이콘)
+5. 사이즈 (플랫폼 선택)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5.4 마이페이지
 
-## Learn More
+- 저장된 작업물 목록
+- 최근 사용 템플릿
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 6. 사용자 플로우
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+메인 페이지 진입
+    ↓
+시작하기 클릭
+    ↓
+템플릿 선택
+    ↓
+편집기에서 커스터마이징
+ - 텍스트 입력
+ - 이미지 업로드
+ - 색상/폰트 변경
+ - 플랫폼 사이즈 선택
+    ↓
+미리보기 확인
+    ↓
+다운로드 (PNG/JPG)
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 7. 수익화 전략
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 무료 버전
+
+- 기본 템플릿 15개
+- 기본 폰트 6종
+- 기본 아이콘 10종
+- 워터마크 포함
+- 월 5회 다운로드
+
+### 프리미엄 (월 9,900원)
+
+- 모든 템플릿 이용 (50개 이상)
+- 프리미엄 폰트 20종 이상
+- 아이콘 100종 이상
+- 워터마크 제거
+- 무제한 다운로드
+- 작업물 클라우드 저장 (무제한)
+- AI 제목 제안 (추후 기능)
+- 일괄 다운로드 (여러 사이즈 동시)
+
+### 추가 수익원
+
+- 템플릿 마켓플레이스 (디자이너 수수료)
+- 기업용 플랜 (팀 협업 기능)
+
+---
+
+## 8. 차별화 포인트
+
+1. **한글 최적화**
+
+   - 한글 폰트 라이선스 확보
+   - 한국 크리에이터 트렌드 반영 템플릿
+
+2. **빠른 속도**
+
+   - 클라이언트 사이드 렌더링으로 즉각 반응
+   - 드래그 앤 드롭 직관적 UI
+
+3. **플랫폼 특화**
+
+   - 각 플랫폼 가이드라인 준수
+   - 원클릭 사이즈 변환
+
+4. **PWA 지원**
+   - 모바일에서도 간단한 수정 가능
+   - 오프라인 모드 (기본 기능)
+
+---
+
+## 9. 개발 일정 (8주)
+
+### Week 1-2: 설계 및 환경 구축
+
+- Next.js 프로젝트 초기 설정
+- Tailwind 커스텀 설정
+- 데이터베이스 스키마 설계
+- 와이어프레임 완성
+
+### Week 3-4: 핵심 기능 개발
+
+- 캔버스 렌더링 시스템 구축
+- 텍스트 편집 기능
+- 이미지 업로드 및 처리
+- 템플릿 시스템
+
+### Week 5-6: UI/UX 완성
+
+- 편집기 인터페이스 구현
+- 드래그 앤 드롭 기능
+- 반응형 레이아웃
+- 사이즈 변환 기능
+
+### Week 7: 내보내기 및 저장
+
+- PNG/JPG 다운로드 구현
+- 작업물 저장 기능
+- 마이페이지 구현
+
+### Week 8: 테스트 및 배포
+
+- 버그 수정
+- 성능 최적화
+- Vercel 배포
+- 베타 테스트
+
+---
+
+## 10. 성공 지표 (KPI)
+
+### 출시 후 3개월 목표
+
+- 가입자 수: 1,000명
+- MAU (월 활성 사용자): 300명
+- 유료 전환율: 5% (15명)
+- 평균 세션당 썸네일 제작: 2개
+- 재방문율: 40%
+
+### 6개월 목표
+
+- 가입자 수: 5,000명
+- 유료 전환율: 8%
+- MRR (월 반복 매출): 약 400만원
+
+---
+
+## 11. 리스크 및 대응
+
+### 기술적 리스크
+
+- **캔버스 렌더링 성능 이슈**
+
+  - 대응: 레이어 수 제한, 최적화된 라이브러리 사용
+
+- **이미지 용량 문제**
+  - 대응: 업로드 크기 제한, 자동 압축
+
+### 비즈니스 리스크
+
+- **경쟁 서비스 존재 (Canva 등)**
+
+  - 대응: 한국 시장 특화, 크리에이터 니치 타겟팅
+
+- **저작권 이슈**
+  - 대응: 자체 제작 템플릿, 라이선스 확보된 폰트만 사용
+
+---
+
+## 12. 다음 단계
+
+1. **프로토타입 제작** (2주)
+
+   - 기본 편집기 구현
+   - 5개 샘플 템플릿
+
+2. **사용자 검증**
+
+   - 베타 테스터 10명 모집
+   - 피드백 수집 및 개선
+
+3. **정식 출시**
+
+   - 마케팅 (유튜브 크리에이터 커뮤니티)
+   - Product Hunt 런칭
+
+4. **기능 확장**
+   - AI 기반 디자인 제안
+   - 동영상 인트로 제작
+   - 템플릿 마켓플레이스
+
+---
+
+## 부록: 참고 자료
+
+- **벤치마크 서비스**
+
+  - Canva (글로벌)
+  - 미리캔버스 (한국)
+  - Crello
+
+- **디자인 트렌드 참고**
+
+  - Behance
+  - Dribbble
+  - 유튜브 썸네일 트렌드 분석
+
+- **기술 문서**
+  - html2canvas: https://html2canvas.hertzen.com/
+  - Fabric.js: http://fabricjs.com/
+  - Next.js Image Optimization: https://nextjs.org/docs/app/building-your-application/optimizing/images
