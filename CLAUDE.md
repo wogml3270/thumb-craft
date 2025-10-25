@@ -512,7 +512,7 @@ npm run type-check
 
 ## 참고 문서
 
-- Next.js 14 공식 문서: https://nextjs.org/docs
+- Next.js 공식 문서: https://nextjs.org/docs
 - Tailwind CSS: https://tailwindcss.com/docs
 - Zustand: https://github.com/pmndrs/zustand
 - TypeScript 핸드북: https://www.typescriptlang.org/docs/
